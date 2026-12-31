@@ -161,3 +161,51 @@ Book 15 (`Compile Errors: The Star Chart`) M3 is complete and WAITING_FOR_REVIEW
 - PASS M3: Xcode 27 archive run 52929952779 success after fixing missing project.godot application icon config in failed run 52929325258; build 1 id 9de9a691-7c78-4cb3-9298-24734df39ce3 VALID, minOs 16.0, usesNonExemptEncryption false, bound to version 1.0.
 - PASS M3: ASC app 6854561763, version 75483ba4-a9bf-4cb5-8d2c-3c594569df7b, 14/14 screenshots COMPLETE, price USD 2.99, categories GAMES/GAMES_PUZZLE/GAMES_BOARD, age 4+, privacy Data Not Collected published, 174 available territories with only CHN off.
 - PASS M3: submission cb77a7f0-e4ac-4709-80f9-02549598ec98 submitted 2026-12-31T08:30:01.85Z; submission, appStoreState and appVersionState all read back WAITING_FOR_REVIEW.
+
+## 11. Retrospective
+
+### Verified production facts through submission
+
+- Scope: pre-launch retrospective based on verified build, capture, ASC and submission facts. Market demand, conversion, retention and rating outcomes are hypotheses until App Store Connect reports real launch data.
+- M0/M1 rules: 105,796 rule assertions with 0 failures; 21,504 UI assertions with 0 failures including pointer solves of all 90 campaign bays at par; independent row-search verifier matched naive 4x4 brute force on 5 boards and passed campaign 90/90, daily 366/366, total 456 unique.
+- M2 release assets: 14 hash-unique store frames (8 iPhone 1320x2868 + 6 iPad 2064x2752), 12 gallery JPEGs, 42 captures across std/tall/wide, shared quality gate fails=0 warns=0, PAGES PASS including ASCII guard.
+- Repository: lm203688/slantyard, CI run 52924180812 succeeded with artifact slantyard-shots 18312588797; final docs push commit 4d0c15b9c936ecd56d8ad47cdd19d77db5f26ef6, CI run 52932018747 and Pages build run 52932016720 succeeded; root/privacy/support pages returned 200 with lengths 26437/7337/13123.
+- Review recording: review-lab x11-demo run 52924818159, artifact 18312148961; final slantyard-1.0-review-recording.mp4 is 88.1 s, 720x1280, 20 fps, 1,157,580 bytes, MD5 ffbf1da113cae23447659d022bc9f167; 14-frame contact sheet inspected; ASC attachment fcf0b3c0-afcf-41d1-a233-36e343631d0c COMPLETE; review notes 3,997 ASCII characters, demoAccountRequired false.
+- Archive: first run 52929325258 failed at Export iOS Xcode project because project.godot lacked config/icon (Godot reported Invalid icon icons/settings_58x58). Added config/icon="res://assets/icon.png", pushed commit a7a06e69afbd08779a52d646180023b407cbd0ed and re-dispatched; run 52929952779 succeeded on xcode-27.
+- Build: 1, id 9de9a691-7c78-4cb3-9298-24734df39ce3, VALID, minOs 16.0, usesNonExemptEncryption false, bound to version 1.0.
+- ASC: app 6854561763; version 75483ba4-a9bf-4cb5-8d2c-3c594569df7b; price USD 2.99; GAMES/GAMES_PUZZLE/GAMES_BOARD; FOUR_PLUS; copyright 2026 Xing Li; 14/14 screenshots COMPLETE; Data Not Collected published; 175 territory rows with 174 available and only CHN off.
+- Submission: cb77a7f0-e4ac-4709-80f9-02549598ec98 submitted 2026-12-31T08:30:01.85Z; submission, appStoreState and appVersionState read back WAITING_FOR_REVIEW.
+
+### What worked
+
+- Single-source deterministic level generation plus an independent exhaustive verifier with a brute-force cross-check made uniqueness auditable before UI work.
+- One capture harness at three viewport tiers fed store frames, web shots and contact sheets from the same inspected truth; fixing Bay 08 once propagated everywhere after regeneration.
+- A real review-lab driver covered coach, brace cycling, overfull conflict, undo, hint, two par solves, Bay Index, Press Notes, manual, daily and settings in one 88.1 s continuous session, then a 14-frame contact sheet confirmed all screens rendered cleanly before upload.
+- Programmed notes budget and submit-time server readbacks asserted recording COMPLETE, 14/14 screenshots COMPLETE, 174/175 territories on with only CHN off, then verified submission and version states after PATCH.
+
+### Friction and fixes
+
+- Project icon config gap: a valid export_presets.cfg and a 1024x1024 assets/icon.png are not enough when project.godot omits application/config/icon; Godot iOS export aborts on default icon paths. Fix: set config/icon="res://assets/icon.png" in project.godot before the first archive and add a preflight assertion.
+- First Bay 08 mid-game capture showed a generic UNFILLED state instead of the intended coral conflict cue; re-shot the mid-game state and regenerated contact sheets/store frames so JOINT ROW 2 COL 5 OVERFULL is visible. Fix: capture semantic states explicitly and regenerate all downstream media whenever one state is re-shot.
+- Raw review recording was 100.0 s with about 4.55 s head black and about 7.3 s tail black; trimming and re-encoding produced the 88.1 s attachment with recorded dimensions, duration and MD5. Fix: always run blackdetect, trim, hash and inspect a contact sheet before upload.
+- Repository docs are ASCII-only: a non-ASCII backup path was caught by check_pages.py before push; use ASCII path descriptions in repo docs and keep localized paths only in local notes or user-facing replies.
+- xcode-27 runners can sit in queue for several minutes; after the icon fix, dispatch the same workflow once and wait rather than editing YAML repeatedly.
+
+### Hypotheses for post-launch calibration
+
+- USD 2.99 premium demand for a Slant/Gokigen diagonal logic puzzle and listing conversion from the first live-gameplay iPhone frame.
+- Retention value of 90 campaign bays across six chapters, 366 daily bays, eight unlockable press notes and the hint/undo experience.
+- No demand, conversion, retention or rating claim is made before launch; calibrate these hypotheses only with real App Store Connect impressions, product page views, conversion, downloads, sessions, crash and ratings/refunds data.
+
+### Book 17 M0-M3 iteration checklist and acceptance gates
+
+1. M0: choose a puzzle family not used in Books 01-16; document rejected alternatives and a new fictional setting; read this retrospective before coding; define a single-source data schema and uniqueness contract before UI work.
+2. M1: at least 30,000 rule assertions with 0 failures; independent verifier checks all campaign and 366 daily puzzles; any in-house solver uniqueness metric is cross-checked against brute force; deterministic seeds recorded.
+3. M1 UI: all buttons at least 44 logical pixels inside viewport and pairwise non-overlapping; full pointer playthrough solves every campaign puzzle at par with 0 failures; conflict and failure states are explicitly asserted.
+4. M2 visuals: 14 hash-unique store frames (8 iPhone 6.9-inch, 6 iPad 13-inch), first frame live gameplay with HUD; 42 deterministic captures across std/tall/wide tiers inspected; after any re-shoot, regenerate contact sheets, store frames and web shots before approval.
+5. M2 web/docs: 3 static English pages, 12 gallery shots, facts generated from source, shared quality gate fails=0 warns=0, PAGES PASS including ASCII guard on pages/docs/scripts.
+6. M3 repo preflight: every CI-invoked tool lives inside app from commit 1; assert project.godot sets application/config/icon to an existing 1024x1024 icon before first archive; remote CI success and artifact verified; final docs push keeps root/privacy/support at HTTP 200.
+7. M3 recording: scripted review-lab run succeeds; blackdetect trim, dimensions, duration, frame count and MD5 recorded; contact sheet inspected; ASC attachment COMPLETE; notes 3,500-3,999 ASCII chars with all seven Guideline 2.1 answers, no pending text, demoAccountRequired false.
+8. M3 archive: workflow pins xcode-27 with Xcode>=27/iOS 27 SDK guard and Godot 4.8; archive-export-verify-upload succeeds; Build VALID, minOs 16.0, usesNonExemptEncryption false; bind to version 1.0.
+9. M3 ASC: readback 14/14 screenshots COMPLETE, price, categories, age, rights/copyright, Data Not Collected published, 174/175 territories on with only CHN off, notes and attachment; submit via reviewSubmissions; read back submission, appStoreState and appVersionState WAITING_FOR_REVIEW; freeze binary and metadata.
+10. Release aftermath: READY_FOR_SALE triggers user notification with https://apps.apple.com/app/id<APP_ID>, Windows local backup zip plus extracted tree to the game folder under the existing iOS backup root excluding .git/.godot/build caches/secrets/tokens, update backup manifest and checksum JSON, then calibrate the retrospective with real App Store Connect data only.
