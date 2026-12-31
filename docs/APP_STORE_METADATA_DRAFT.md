@@ -5,8 +5,8 @@
 - Book 16 of Compile Errors: Volume II
 - App name (30 chars): Compile Errors: The Slant Yard
 - Subtitle (26 chars): Diagonal Line Logic Puzzle
-- App Apple ID: not yet created (M3)
-- Public App Store link: to be assigned at M3; share only after approval
+- App Apple ID: 6854561763
+- Public App Store link: https://apps.apple.com/app/id6854561763 (share only after approval)
 - Bundle ID: com.lixing.compileerrorsslantyard
 - SKU: slantyard-ios-001
 - Version: 1.0
@@ -42,7 +42,7 @@ Chalk cream slashes, sea-glass mint backslashes, weathered cedar panels and synt
 
 puzzle,logic,slant,gokigen,grid,brain,offline,daily,calm,premium,deduction
 
-## URLs (to publish on GitHub Pages in M3, all must return HTTP 200)
+## URLs (live on GitHub Pages; all returned HTTP 200 at M3)
 
 - Support URL: https://lm203688.github.io/slantyard/support.html
 - Privacy Policy URL: https://lm203688.github.io/slantyard/privacy.html
@@ -56,7 +56,7 @@ Initial release.
 
 Data Not Collected. No tracking, no third-party SDKs, no account. Local save only.
 
-## Review notes draft (Guideline 2.1 hardening; finalize with the built review record in M3)
+## Review notes (final; written to the App Store review detail, 3,997 ASCII characters)
 
 PURPOSE AND PLAY: The Slant Yard is a solo, fully offline diagonal brace logic puzzle (Slant / Gokigen Naname) for general audiences. Each bay is an N by N grid, N from 5 to 7. Every square must hold one diagonal brace: a rising slash, drawn in chalk cream, or a falling backslash, drawn in sea-glass mint. Every chalk number at a joint is the exact count of braces entering that joint, from zero to four. An unnumbered joint must carry zero or two braces, never one or three. Braces may meet at joints but may never close into a loop anywhere in the bay. The bay is restored when every square holds one brace, every numbered joint is met exactly, every unnumbered joint has degree zero or two, and no loop exists. Every stored puzzle has exactly one solution.
 
@@ -74,18 +74,21 @@ RESET: SETTINGS has ERASE PROGRESS. First tap arms confirmation, second clears t
 
 ACCESSIBILITY: All controls and tappable squares are at least 44 logical pixels. Text contrast meets targets. State uses text, shape and position as well as colour: rising slashes are chalk cream, falling backslashes are sea-glass mint, both have rounded caps and dark shadows; chalk number discs sit over brace endpoints; filled squares mark placed braces; conflicts get a coral outline on the square and its joints and are written in the message line; the hinted square gets a pulsing outline. Layout reflows for standard and tall phones and tablets.
 
-Review recording status (outside the final notes): pending M3; append the real recording paragraph before upload and keep the total inside 3,500-3,999 ASCII characters.
+Review recording status (outside the final notes): final 88.1 s recording `slantyard-1.0-review-recording.mp4` (720x1280, 20 fps, 1,157,580 bytes, MD5 ffbf1da113cae23447659d022bc9f167) uploaded as attachment fcf0b3c0-afcf-41d1-a233-36e343631d0c with assetDeliveryState COMPLETE; the recording paragraph is included in the final notes.
 
 ## Screenshots (composed locally in M2)
 
 - iPhone 6.9": store/iphone-01.png through store/iphone-08.png (1320x2868). Frame 1 is bay 8 midway with the live brace count and tap count.
 - iPad 13": store/ipad-01.png through store/ipad-06.png (2064x2752). Frame 1 is bay 16 midway on a six-by-six bay.
-- Delivery: pending M3 upload to App Store Connect (8 iPhone 6.9-inch + 6 iPad 13-inch = 14 frames).
+- Delivery: uploaded to App Store Connect and verified COMPLETE (8 iPhone 6.7-inch + 6 iPad 13-inch = 14 frames).
 
 ## Build and submission record
 
 - Local project: Godot 4.8, iOS 16.0 minimum, portrait only.
 - Export preset: export_presets.cfg with bundle com.lixing.compileerrorsslantyard and team 98KA35Y747.
-- Repository and Pages: planned https://github.com/lm203688/slantyard and https://lm203688.github.io/slantyard/; remote CI workflow `slantyard-ci` to run in M3.
-- Archive, build, App Store Connect record, privacy publication, availability, review recording and submission: pending M3.
+- Repository and Pages: https://github.com/lm203688/slantyard and https://lm203688.github.io/slantyard/ live; remote CI workflow `slantyard-ci` run 52924180812 succeeded.
+- App Store Connect app 6854561763; version 1.0 id 75483ba4-a9bf-4cb5-8d2c-3c594569df7b; localization 46393b12-85d0-4360-b7f1-0ed6500d6afc; app info localization 8a6f2aad-969d-4088-a58b-6ffae1100155; review detail b56fadcf-74c8-4fdc-844e-6a313258d3c2.
+- Archive workflow `slantyard-ios-archive.yml` run 52929952779 succeeded on xcode-27; build 1 id 9de9a691-7c78-4cb3-9298-24734df39ce3 reached VALID and was bound to version 1.0.
+- Price USD 2.99; categories GAMES/GAMES_PUZZLE/GAMES_BOARD; age 4+; availability 175 rows with 174 on and only CHN off; Data Not Collected published.
+- Submission cb77a7f0-e4ac-4709-80f9-02549598ec98 created and submitted 2026-12-31T08:30:01.85Z; submission, appStoreState and appVersionState read back WAITING_FOR_REVIEW.
 - No approval or launch is claimed yet.

@@ -2,7 +2,7 @@
 
 Book 16 of Compile Errors: Volume II. A calm diagonal brace logic puzzle (Slant / Gokigen Naname) for iPhone and iPad, built with Godot 4.8.
 
-Current stage: M2 complete. Playable portrait UI, save/load, UI smoke, 42 deterministic captures, 14 store frames, icon, three web pages, web facts, metadata draft, export preset, CI and quality gate fails=0 warns=0 are in place. Next milestone is M3: repository, recording, archive, App Store Connect and submission.
+Current stage: M3 complete. Playable portrait UI, save/load, UI smoke, 42 deterministic captures, 14 store frames, icon, three web pages, web facts, metadata, export preset and CI are in place. Public repository `lm203688/slantyard`, GitHub Pages, 88.1 s review recording attachment, Xcode 27 / iOS 27 SDK archive build 1 (VALID), App Store Connect record 6854561763 and submission cb77a7f0-e4ac-4709-80f9-02549598ec98 are complete. Version 1.0 is WAITING_FOR_REVIEW since 2026-12-31T08:30:01.85Z.
 
 ## Identity
 
@@ -14,7 +14,7 @@ Current stage: M2 complete. Playable portrait UI, save/load, UI smoke, 42 determ
 - Category: Games / Puzzle / Board
 - Age rating: 4+
 - Supply: 174 territories, excluding China mainland
-- Status: M2 complete; M3 not started
+- Status: M3 complete; version 1.0 WAITING_FOR_REVIEW (submitted 2026-12-31T08:30:01.85Z); in-review binary and metadata frozen
 
 ## How to play
 
@@ -86,4 +86,4 @@ Expected:
 - M0 complete: design, 456-puzzle data set, independent verification, pure engine and 105,796 rule assertions.
 - M1 complete: full portrait UI, save/load, UI smoke with 21,504 assertions and 0 failures, 42 deterministic captures and contact sheets.
 - M2 complete: 14 hash-unique store frames, 3 static pages, identical app/web icon, 12 gallery JPEGs, web facts, metadata draft, export preset, CI and shared quality gate fails=0 warns=0.
-- M3: repository, review recording, Xcode 27 archive, App Store Connect and submission.
+- M3 complete: repository and Pages live (three pages HTTP 200), CI `slantyard-ci` success, review recording 88.1 s uploaded COMPLETE, Xcode 27 archive workflow run 52929952779 success, build 1 VALID bound to version 1.0, 14/14 screenshots COMPLETE, Data Not Collected published, 174 territories available with CHN excluded, submitted via reviewSubmissions and read back WAITING_FOR_REVIEW.

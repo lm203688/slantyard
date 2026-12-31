@@ -3,18 +3,18 @@
 ## Current state
 
 - Book 16 of Compile Errors: Volume II.
-- Version: 1.0 planned.
+- Version: 1.0 submitted for review.
 - Bundle ID: com.lixing.compileerrorsslantyard.
 - SKU: slantyard-ios-001.
-- App Apple ID: not yet created.
-- Public App Store link: not yet assigned.
-- App Store Connect version ID: not yet created.
-- Submission ID: not yet created.
-- State: M2 complete locally; M3 not started.
-- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8, planned Xcode 27 / iOS 27 SDK signed archive.
+- App Apple ID: 6854561763.
+- Public App Store link: https://apps.apple.com/app/id6854561763 (share after approval).
+- App Store Connect version ID: 75483ba4-a9bf-4cb5-8d2c-3c594569df7b.
+- Submission ID: cb77a7f0-e4ac-4709-80f9-02549598ec98.
+- State: M3 complete; version 1.0 and submission WAITING_FOR_REVIEW since 2026-12-31T08:30:01.85Z. In-review binary and metadata are frozen.
+- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8, Xcode 27 / iOS 27 SDK signed archive (build 1 VALID, minOs 16.0, usesNonExemptEncryption false).
 - Price: USD 2.99 premium; supply all territories except mainland China.
-- Repository: planned https://github.com/lm203688/slantyard (not yet created).
-- Pages: planned https://lm203688.github.io/slantyard/ (not yet published).
+- Repository: https://github.com/lm203688/slantyard (public, live).
+- Pages: https://lm203688.github.io/slantyard/ (live; index, privacy and support each HTTP 200).
 
 ## M0 local verification completed
 
@@ -43,9 +43,20 @@
 - Config: `export_presets.cfg` (iOS, bundle `com.lixing.compileerrorsslantyard`, team `98KA35Y747`, minimum iOS 16.0, project-only export); `.github/workflows/ci.yml` (`slantyard-ci`, artifact `slantyard-shots`) carries every invoked tool.
 - Checks: `python tools/check_pages.py` printed `PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs`. Shared quality gate printed `SUMMARY fails=0 warns=0`; saved report `docs/quality_gate.json`.
 
+## M3 release submission completed
+
+- Repository: public `lm203688/slantyard`; Pages live at https://lm203688.github.io/slantyard/ with index, privacy and support pages HTTP 200. Remote CI `slantyard-ci` run 52924180812 succeeded and uploaded artifact `slantyard-shots` (18312588797). A follow-up push added the application icon config and updated the commit; Pages rebuilt.
+- Review recording: review-lab x11-demo run 52924818159 succeeded (artifact 18312148961); trimmed recording `slantyard-1.0-review-recording.mp4` is 88.1 s, 720x1280, 20 fps, 1,157,580 bytes, MD5 ffbf1da113cae23447659d022bc9f167. App Store review attachment fcf0b3c0-afcf-41d1-a233-36e343631d0c is COMPLETE. Final review notes are 3,997 ASCII characters with all seven Guideline 2.1 answers, the recording section, no pending text, demoAccountRequired false.
+- Archive: `slantyard-ios-archive.yml` in `lm203688/followdeck-ios` pinned `xcode-27` with Xcode 27 / iOS 27 SDK guard. First run 52929325258 failed because project.godot lacked config/icon; adding `config/icon="res://assets/icon.png"` fixed export and run 52929952779 succeeded end to end.
+- Build: 1 (9de9a691-7c78-4cb3-9298-24734df39ce3) reached VALID, minOs 16.0, usesNonExemptEncryption false, and was bound to version 1.0.
+- App Store Connect record 6854561763: bundle com.lixing.compileerrorsslantyard, SKU slantyard-ios-001, price USD 2.99, GAMES/GAMES_PUZZLE/GAMES_BOARD, age 4+, copyright 2026 Xing Li, 14/14 screenshots COMPLETE (8 iPhone 6.7-inch + 6 iPad 13-inch), Data Not Collected published, 175 territory rows with 174 available and only CHN off.
+- Submission cb77a7f0-e4ac-4709-80f9-02549598ec98: submitted 2026-12-31T08:30:01.85Z; submission state WAITING_FOR_REVIEW; version appStoreState and appVersionState WAITING_FOR_REVIEW.
+
 ## Next gates
 
-- M3: repository, Pages, review recording attachment, Xcode 27 signed archive/build, App Store Connect setup, submission WAITING_FOR_REVIEW.
+- Monitor App Store Connect read-only while version 1.0 is WAITING_FOR_REVIEW; do not edit the in-review binary or metadata.
+- On READY_FOR_SALE: tell the user, share https://apps.apple.com/app/id6854561763, run the Windows local backup into the SlantYard folder under the existing Windows iOS game backup root on Desktop (zip plus extracted tree, excluding .git, .godot, build caches and all secrets/tokens), and update the backup manifest and checksum JSON.
+- On rejection: read the review detail, submission messages and reviewer feedback, fix the cited items, and resubmit.
 
 ## Constraints
 

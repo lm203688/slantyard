@@ -1,6 +1,6 @@
 # Game Design Document - Compile Errors: The Slant Yard (Book 16)
 
-Status: M1 complete - playable portrait UI, save/load, UI smoke and 42 deterministic captures delivered. Date: 2026-12-31. Engine target: Godot 4.8 / Xcode 27 iOS 27 SDK, iPhone and iPad portrait, iOS 16.0+.
+Status: M3 complete - version 1.0 submitted and WAITING_FOR_REVIEW. Date: 2026-12-31. Engine target: Godot 4.8 / Xcode 27 iOS 27 SDK, iPhone and iPad portrait, iOS 16.0+.
 
 ## 1. Identity
 
@@ -133,7 +133,7 @@ Book 15 (`Compile Errors: The Star Chart`) M3 is complete and WAITING_FOR_REVIEW
 - Create 3 web pages (index, privacy, support), 12 gallery JPEG shots, web icon identical to app icon, machine-generated website facts and local metadata draft.
 - Shared quality gate fails=0 warns=0; `check_pages.py` PASS including ASCII guard across pages, docs and scripts; export preset with bundle `com.lixing.compileerrorsslantyard` and iOS 16.0 minimum; CI workflow carries every tool it invokes.
 
-### M3 - repository, archive, App Store Connect and submission (planned)
+### M3 - repository, archive, App Store Connect and submission (complete)
 
 - Repository `lm203688/slantyard`, Pages `https://lm203688.github.io/slantyard/`, CI artifact verified, all pages HTTP 200.
 - Review recording via review-lab x11-demo covering coach, brace cycling, conflict cue, undo, restart, hint, a par clean solve, a 7x7 bay, bay index, notes, manual, daily and settings; blackdetect trim, visual contact sheet, attachment COMPLETE.
@@ -144,7 +144,7 @@ Book 15 (`Compile Errors: The Star Chart`) M3 is complete and WAITING_FOR_REVIEW
 
 ### Release aftermath
 
-- On READY_FOR_SALE: tell the user, share `https://apps.apple.com/app/id<APP_ID>`, perform Windows local backup to the SlantYard folder under the existing iOS game backup root (zip plus extracted tree, excluding .git, .godot, build caches and all secrets/tokens), update backup manifest and checksum JSON, then calibrate the retrospective with real App Store Connect data only.
+- On READY_FOR_SALE: tell the user, share `https://apps.apple.com/app/id6854561763`, perform Windows local backup to the SlantYard folder under the existing Windows iOS game backup root on Desktop (zip plus extracted tree, excluding .git, .godot, build caches and all secrets/tokens), update backup manifest and checksum JSON, then calibrate the retrospective with real App Store Connect data only.
 
 ## 10. Release record
 
@@ -156,4 +156,8 @@ Book 15 (`Compile Errors: The Star Chart`) M3 is complete and WAITING_FOR_REVIEW
 - PASS M2: icon 1024x1024 RGB, 14 hash-unique store frames (8 iPhone 1320x2868 + 6 iPad 2064x2752, first frames live gameplay), 12 gallery JPEGs, web icon SHA-256 identical to app icon.
 - PASS M2: index/privacy/support pages, `docs/web_facts.json` from source data, `docs/APP_STORE_METADATA_DRAFT.md` with 127-char promotional text, 74-char keywords and 3,743-char review-notes draft.
 - PASS M2: `check_pages.py` PAGES PASS including ASCII guard; shared quality gate fails=0 warns=0; export preset bundle `com.lixing.compileerrorsslantyard`, iOS 16.0; CI `slantyard-ci` carries all tools and uploads `slantyard-shots`.
-- PENDING M3: repository, recording, archive, App Store Connect, submission.
+- PASS M3: public repository lm203688/slantyard, Pages live with index/privacy/support HTTP 200, CI run 52924180812 success; later icon-config fix commit a7a06e69afbd08779a52d646180023b407cbd0ed pushed.
+- PASS M3: review recording 88.1 s (720x1280, 20 fps, 1,157,580 bytes, MD5 ffbf1da113cae23447659d022bc9f167); ASC attachment fcf0b3c0-afcf-41d1-a233-36e343631d0c COMPLETE; review notes 3,997 chars, demoAccountRequired false.
+- PASS M3: Xcode 27 archive run 52929952779 success after fixing missing project.godot application icon config in failed run 52929325258; build 1 id 9de9a691-7c78-4cb3-9298-24734df39ce3 VALID, minOs 16.0, usesNonExemptEncryption false, bound to version 1.0.
+- PASS M3: ASC app 6854561763, version 75483ba4-a9bf-4cb5-8d2c-3c594569df7b, 14/14 screenshots COMPLETE, price USD 2.99, categories GAMES/GAMES_PUZZLE/GAMES_BOARD, age 4+, privacy Data Not Collected published, 174 available territories with only CHN off.
+- PASS M3: submission cb77a7f0-e4ac-4709-80f9-02549598ec98 submitted 2026-12-31T08:30:01.85Z; submission, appStoreState and appVersionState all read back WAITING_FOR_REVIEW.
