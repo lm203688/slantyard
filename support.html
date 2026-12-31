@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Slant Yard</title>
+<style>
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Yard Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0c1714; --panel:rgba(24,38,32,.94); --line:#456052; --mint:#8fd6b4; --mint-hi:#c7f0dd; --brass:#d8b36a; --brass-hi:#ffe2a8; --paper:#efe8d5; --coral:#ffc0ac; --text:#f2ecdb; --muted:#c6d3c8; --dim:#a3b6a8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(216,179,106,.14), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(143,214,180,.11), transparent 65%), linear-gradient(180deg,#07110e,#172a23 55%,#06100d); color:var(--text); font-family:"Yard Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--mint); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(11,23,19,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Yard Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--brass-hi); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--mint); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff8e8; }
+  .lede { font-size:18px; color:#ece4d2; margin:0 0 24px; }
+  .contact { border:1px solid rgba(143,214,180,.6); background:linear-gradient(135deg, rgba(143,214,180,.11), rgba(24,38,32,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--mint); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Yard Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff8e8; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#ece4d2; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#ece4d2; } .faq li { margin-bottom:6px; } .faq li b { color:var(--mint-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f2ecdb; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Slant Yard icon"><span>SLANT YARD<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Read the joints. Set the braces.</h1>
+  <p class="lede">The Slant Yard is a solo offline diagonal brace logic puzzle. If a joint looks impossible or a tap does not produce the state you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the bay number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I restore a slant bay?</h2>
+    <p>Each bay is an N by N grid, from five-by-five up to seven-by-seven. Every square must hold one diagonal brace: a rising slash or a falling backslash. A chalk number at a joint is the exact count of braces that enter that joint. An unnumbered joint must carry either zero or two braces, never one or three. Braces may meet at joints but may never close into a loop anywhere in the bay. The bay is restored as soon as every square holds one brace, every numbered joint is met exactly, every unnumbered joint has degree zero or two, and no loop exists.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What does one tap change?</h2>
+    <p>Tapping a square cycles through three states: empty to rising slash, rising slash to falling backslash, falling backslash to empty. Every tap costs exactly one and is shown at the top of the bay as TAPS used out of the budget. After a tap the message line names any conflict, for example JOINT ROW 2 COL 5 OVERFULL, JOINT ROW 1 COL 1 UNFILLED, LOOSE END or CLOSED LOOP. UNDO A BRACE.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>How do UNDO and RESTART work?</h2>
+    <p>UNDO restores the most recently tapped square to its previous state and refunds one tap. Because a square cycles empty, slash, backslash, UNDO steps back exactly one state: a backslash becomes a slash again, a slash becomes empty, and the tap count drops by one. If you ran out of taps, UNDO also unlocks the bay and returns you to play. RESTART clears every square and the history and resets the tap count to zero. Neither has a limit and neither costs a tap. When there is nothing to undo the message reads NOTHING TO UNDO. When the opening bay is restored the message reads BAY OPENING RESTORED.  TAPS 0.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are taps, par and the bay budget?</h2>
+    <p>Every square tap is one tap. From empty, a rising slash costs one tap and a falling backslash costs two taps, so par equals the number of slashes plus twice the number of backslashes in the unique answer. Every bay gives ten spare taps beyond par, so the budget is par plus ten. The top of the bay shows TAPS used out of that budget. If the count reaches the budget before the bay is restored, the bay locks and the card reads TAPS SPENT. UNDO A TAP OR RESTART. Tap UNDO to restore the last brace and refund one tap, or RESTART to clear the bay. A tap that restores the bay on the last available tap still passes it.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What are TRUE BRACE, STEADY BRACE, STRAINED BRACE and SPLIT BRACE?</h2>
+    <p>Restoring the bay in at most par taps earns TRUE BRACE. Finishing within six extra taps over par earns STEADY BRACE. Finishing anywhere else inside the budget earns STRAINED BRACE. Exceeding the budget is SPLIT BRACE. The budget is par plus ten. You can replay any restored bay from its solved view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT looks at the unique answer in row order and finds the first square whose brace is not yet set correctly. It outlines that square and names it in the message line, for example ROW 1 COL 1: TAP ONCE FOR / or ROW 1 COL 1: TAP TWICE FOR \. HINT never places a brace, never changes the tap count and costs no tap. When every brace is settled it replies EVERY BRACE IS SETTLED.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many bays, frames and Press Notes are there?</h2>
+    <p>There are 90 campaign bays across six frames of fifteen: <b>First Braces</b> (5 x 5), <b>The Sawpit</b> (6 x 6), <b>Cross Ties</b> (6 x 6), <b>The Long Shave</b> (7 x 7), <b>The Keel Line</b> (7 x 7) and <b>Launch Tide</b> (7 x 7). Press Notes are eight original essays from the Pellhaven Slipway: <b>The Damp Draft</b>, <b>The Chalk Joint</b>, <b>The Sawpit Ledger</b>, <b>The Long Shave</b>, <b>The Spent Chalk</b>, <b>The Keel Line</b>, <b>The Edge of the Yard</b> and <b>Before Launch</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Press Notes unlock?</h2>
+    <p>Restoring bays 1, 12, 26, 40, 54, 68, 80 and 90 files the eight notes in order: The Damp Draft, The Chalk Joint, The Sawpit Ledger, The Long Shave, The Spent Chalk, The Keel Line, The Edge of the Yard and Before Launch. A note card records its kicker, title and essay. Locked cards are dimmed; tapping one displays SEALED. RESTORE BAY 01 TO OPEN. and does not open it.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Bay?</h2>
+    <p>One seeded bay for each calendar date, the same for every player. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling five-by-five, six-by-six and seven-by-seven tiers. It uses the same rules as the campaign. Restoring it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. The opening daily, 1 January 2027, is five by five with eleven clues, par 38 and budget 48. The closing daily, 1 January 2028, is seven by seven with seventeen clues, par 77 and budget 87. Open Daily Bay from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real shipyards, timber yards or launch records?</h2>
+    <p>No. Every frame, bay, note and rule in The Slant Yard is original puzzle fiction written for the game. The Pellhaven Slipway setting is a fictional backdrop. The bays are made-up logic puzzles, not records of any real shipyard, timber yard, company, person, event or launch.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Slant Yard is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card shows a five-by-five example bay, its chalk joints and braces, and the rule line Tap a square to cycle /, \, empty. Every number counts braces; unnumbered joints take 0 or 2; no loops. One tap on OPEN THE FIRST BAY opens bay 1. Every state is readable without colour alone: rising slashes are chalk cream, falling backslashes are sea-glass mint, both carry rounded caps and dark shadows; chalk number discs sit over brace endpoints; filled squares mark placed braces; conflicts get a coral outline on the square and its joints and are written in the message line; the hinted square gets a pulsing outline. Every tappable square and every button is at least 44 logical pixels, text meets contrast targets, sound is optional, and the layout reflows for standard and tall phones and for tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a bay cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign bay was generated from a planted diagonal brace plan and accepted only when the generator solver found exactly one valid completion. A second, completely independent exhaustive row-pattern solver then re-checked all 90 campaign bays and all 366 daily bays and confirmed every one has exactly one answer, 456 of 456 unique. Before each build the rule engine is re-checked by 105,796 automated rule assertions, the interface passes 21,504 automated UI checks (including button and tappable square bounds and pairwise non-overlap at 360x640, 360x780 and 480x640), and the full 90-bay campaign is restored end-to-end at par using real pointer taps in the automated UI test. If a bay looks impossible, tap RESTART to clear it, then use HINT to name the first unsettled square. If it still fails, email the bay number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Slant Yard / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

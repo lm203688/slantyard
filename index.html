@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Slant Yard - a calm diagonal brace logic puzzle for iPhone and iPad. Every square holds one diagonal brace; every chalk number counts the braces that enter its joint. 90 bays in six frames plus a fresh daily bay. Offline, premium, no ads, no in-app purchases.">
+<title>The Slant Yard - A Diagonal Brace Logic Puzzle</title>
+<style>
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Yard Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Yard Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0c1714; --bg2:#172a23; --panel:rgba(24,38,32,.94); --panel2:rgba(34,53,44,.88); --line:#456052;
+    --mint:#8fd6b4; --mint-hi:#c7f0dd; --brass:#d8b36a; --brass-hi:#ffe2a8; --chalk:#f0ead8; --paper:#efe8d5; --paper-hi:#f8f1df; --ink:#13201b; --red:#96313a; --coral:#f0a48c; --text:#f2ecdb; --muted:#c6d3c8; --dim:#a3b6a8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Yard Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--mint); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(216,179,106,.15), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(143,214,180,.12), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(31,63,50,.66), transparent 68%),
+    linear-gradient(180deg, #07110e 0%, #172a23 54%, #06100d 100%); }
+  .hatch { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background-image:
+    repeating-linear-gradient(135deg, rgba(143,214,180,.055) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(45deg, rgba(216,179,106,.04) 0 1px, transparent 1px 76px); }
+  .specks { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.7; background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(240,234,216,.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 12%, rgba(240,234,216,.7), transparent 100%),
+    radial-gradient(1.6px 1.6px at 72% 34%, rgba(240,234,216,.6), transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 62%, rgba(240,234,216,.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 72%, rgba(240,234,216,.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 8% 88%, rgba(240,234,216,.6), transparent 100%); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(11,23,19,.93); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Yard Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(143,214,180,.2); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.2em; color:var(--brass-hi); font-weight:400; font-family:"Yard Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Yard Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--mint); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--brass); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8e8; text-shadow:0 0 36px rgba(143,214,180,.2); }
+  h1.title span { display:block; color:var(--mint); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--mint-hi); }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--mint); box-shadow:0 0 14px var(--mint); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:610px; color:#ece4d2; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(24,38,32,.84); padding:5px 12px; font-family:"Yard Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f2ecdb; }
+  .chips li.c { border-color:rgba(143,214,180,.68); color:var(--mint-hi); } .chips li.r { border-color:rgba(240,164,140,.58); color:#ffc0ac; } .chips li.a { border-color:rgba(216,179,106,.68); color:var(--brass-hi); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Yard Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--mint); }
+  .btn.primary { background:var(--mint); color:#0b1b14; border-color:var(--mint); box-shadow:0 0 26px rgba(143,214,180,.2); }
+  .btn.ghost { color:var(--mint-hi); background:rgba(143,214,180,.07); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Yard Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(143,214,180,.2), rgba(216,179,106,.12) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(143,214,180,.6); box-shadow:0 0 0 1px rgba(255,248,232,.14), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(216,179,106,.6); }
+  .brace-ribbon { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:2; width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:#1b3027; border:3px solid var(--brass); box-shadow:0 0 34px rgba(216,179,106,.45), 0 12px 34px rgba(0,0,0,.55); }
+  .brace-ribbon b { position:relative; display:block; width:42px; height:42px; }
+  .brace-ribbon b::before, .brace-ribbon b::after { content:""; position:absolute; left:17px; top:-2px; width:8px; height:46px; border-radius:4px; }
+  .brace-ribbon b::before { background:var(--chalk); transform:rotate(38deg); }
+  .brace-ribbon b::after { background:var(--mint); transform:rotate(-38deg); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8e8; }
+  .section-head p { margin:0; color:var(--muted); max-width:860px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--mint); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--mint-hi); } .loop .panel p { margin:0; color:#ece4d2; font-size:15px; }
+  .loop .num { font-family:"Yard Mono",monospace; display:inline-block; padding:2px 7px; color:#0b1b14; background:var(--mint); font-size:13px; margin-bottom:10px; }
+  .proof-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(239,232,213,.97), rgba(239,232,213,.9)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .proof-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(150,49,58,.45); }
+  .proof-strip .eq { font-family:"Yard Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .proof-strip .eq b { color:var(--red); }
+  .proof-strip small { font-family:"Yard Mono",monospace; font-size:11px; letter-spacing:.08em; color:#425147; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8e8; }
+  .copy p { color:#ece4d2; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#ece4d2; } .copy li { margin-bottom:8px; } .copy li b { color:var(--mint-hi); }
+  .copy .eyebrow { font-family:"Yard Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(143,214,180,.58); background:linear-gradient(180deg, rgba(34,53,44,.96), rgba(11,23,19,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(143,214,180,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(11,23,19,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Yard Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.1em; }
+  .chapter b { display:block; color:#fff8e8; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--mint); } .chapter.c2 { border-top:2px solid var(--brass); } .chapter.c3 { border-top:2px solid #c7f0dd; }
+  .chapter.c4 { border-top:2px solid #f0a48c; } .chapter.c5 { border-top:2px solid #9ccab6; } .chapter.c6 { border-top:2px solid #ffe2a8; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(24,38,32,.8); }
+  .stat b { display:block; font-family:"Yard Mono",monospace; font-size:32px; color:var(--mint-hi); line-height:1; font-weight:400; } .stat span { font-family:"Yard Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(24,38,32,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(143,214,180,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Yard Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--mint-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#ece4d2; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--brass); } .modes .panel:nth-child(3)::before { background:#f0a48c; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:700px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f2ecdb; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="hatch"></div><div class="specks"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Slant Yard icon"><span>SLANT YARD<small>COMPILE ERRORS / VOLUME II / BOOK 16</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six frames</a><a href="#gallery">Screens</a><a href="#daily">Daily bay</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 16</div>
+    <h1 class="title">SLANT<span>YARD</span></h1>
+    <div class="alert-line"><i></i>ONE BRACE IN EVERY SQUARE. - SIX FRAMES, 90 BAYS</div>
+    <p class="lede">A pre-dawn timber yard at Pellhaven Slipway, wet cedar frames and diagonal chalk braces. Every square holds one brace, a rising slash or a falling backslash. Every numbered joint counts the braces that enter it exactly; an unnumbered joint takes zero or two. No loop may close. Restore each bay. Tap a square to cycle slash, backslash and empty. No guessing, no timer, one answer per bay.</p>
+    <ul class="chips"><li class="c">90 bays</li><li class="a">Six frames</li><li class="r">8 Press Notes</li><li>366 daily bays</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the bays</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Bay one fresh: a five-by-five slipway bay with chalk numbers at the joints">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Bay eight midway: chalk and mint braces with the overfull joint outlined">
+    <div class="brace-ribbon" aria-hidden="true"><b></b></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Read the joints. Set one brace in every square. Close no loops.</h2><p>Each bay is a grid of five, six or seven rows and columns. Every square holds one diagonal brace: a rising slash or a falling backslash. A chalk number at a joint is the exact count of braces that enter it. An unnumbered joint must carry either zero or two braces, never one or three. Braces may meet at joints but may never close into a loop anywhere in the bay. Every campaign bay and every daily bay was generated with one answer and re-checked by an independent exhaustive solver that confirmed that answer is unique.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read the joints and edges</h3><p>A chalk two at the rim means a brace passes through it; a one means a brace stops there. Unnumbered joints are knots of zero or two braces. Each square carries exactly one brace, so a single forced brace settles its neighbours. The message line names the first conflict in words as well as colour, for example JOINT ROW 2 COL 5 OVERFULL.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap a square to cycle slash, backslash, empty</h3><p>Tap an empty square once for a rising slash, again for a falling backslash, again to clear it. Every tap counts on the bay, shown as TAPS used out of the budget. UNDO restores the last square to its previous state and refunds one tap. RESTART returns the opening bay at zero taps. Neither has a limit and neither costs a tap.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Restore the bay</h3><p>The bay is restored when every square holds one brace, every numbered joint is met exactly, every unnumbered joint has degree zero or two, and no loop closes. Finish in par taps for TRUE BRACE, within six extra taps for STEADY BRACE, or inside the budget for STRAINED BRACE. Par equals the number of slashes plus twice the number of backslashes; the budget is par plus ten. Exceeding it is SPLIT BRACE, and the bay locks at TAPS SPENT until you UNDO or RESTART.</p></div>
+  </div>
+  <div class="proof-strip">
+    <div class="eq">5 x 5 <b>&nbsp; / &nbsp;</b> 12 CLUES <b>&nbsp; -&gt; &nbsp;</b> PAR 37</div>
+    <small>Bay 1 / 5 x 5 / 12 clues / par 37 / budget 47 / HINT: ROW 1 COL 1: TAP ONCE FOR /.</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign bays</span></div><div class="stat"><b>6</b><span>Frames</span></div><div class="stat"><b>8</b><span>Press Notes</span></div><div class="stat"><b>366</b><span>Daily bays</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six frames</div><h2>From a five-by-five first brace to a seven-by-seven launch tide.</h2><p>Each frame holds fifteen bays. First Braces opens on five-by-five bays with ten to twelve chalk joints. The Sawpit and Cross Ties widen to six-by-six, with fifteen to seventeen joints in The Sawpit and twelve to fourteen in Cross Ties. The Long Shave, The Keel Line and Launch Tide grow to seven-by-seven with fourteen to twenty chalk joints. Every bay was generated from a planted diagonal brace plan and accepted only when a solver proved exactly one answer; the independent verifier then re-checked all 90 campaign bays and all 366 daily bays.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>FRAME I / 15 BAYS / 5 x 5</span><b>First Braces</b><small>First light. Ten to twelve chalk joints; par 36 to 41.</small></div>
+    <div class="chapter c2"><span>FRAME II / 15 BAYS / 6 x 6</span><b>The Sawpit</b><small>Dawn shift. Six by six, thirty-six squares and fifteen to seventeen clues.</small></div>
+    <div class="chapter c3"><span>FRAME III / 15 BAYS / 6 x 6</span><b>Cross Ties</b><small>Morning. Sparser twelve to fourteen chalk joints; par 50 to 57.</small></div>
+    <div class="chapter c4"><span>FRAME IV / 15 BAYS / 7 x 7</span><b>The Long Shave</b><small>Long benches. Seven by seven, forty-nine squares and eighteen to twenty clues.</small></div>
+    <div class="chapter c5"><span>FRAME V / 15 BAYS / 7 x 7</span><b>The Keel Line</b><small>Keel timber. Seven by seven and sixteen to eighteen clues.</small></div>
+    <div class="chapter c6"><span>FRAME VI / 15 BAYS / 7 x 7</span><b>Launch Tide</b><small>Last light. Seven by seven and fourteen to sixteen clues; par 71 to 76.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A cedar-green yard that fits in one hand.</h2><p>Deep green squares are split by a cedar-line grid. Rising slashes are chalk cream and falling backslashes are sea-glass mint, each with a dark shadow. Chalk number discs sit over brace endpoints; square filled cells mark a placed brace. A conflict outlines the offending square and its joints in coral, and the message line names the first conflict in words as well as colour.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Slant Yard title screen with mint and brass lettering for Compile Errors Volume II Book 16"><figcaption>The Slant Yard / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Bay one fresh: a five-by-five bay with twelve chalk joint numbers and an empty board"><figcaption>Bay 1 / First Braces</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Bay eight midway with a coral highlight on an overfull joint"><figcaption>Bay 8 / overfull joint</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Bay restored overlay showing TRUE BRACE at par"><figcaption>Bay restored / TRUE BRACE</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Frame two bay sixteen on a six-by-six board"><figcaption>Frame II / The Sawpit</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Frame five bay sixty-one on a seven-by-seven board"><figcaption>Frame V / The Keel Line</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Bay ninety on a seven-by-seven board midway through the solve"><figcaption>Bay 90 / Launch Tide</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Bay Index with six frame tabs and fifteen bay tiles carrying rating badges"><figcaption>Bay Index / six frames</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Press Notes screen with four open note cards"><figcaption>Press Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Press note detail on cream paper reading The Spent Chalk"><figcaption>Press Note / The Spent Chalk</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Read a Slant Bay manual with five rules on a cream paper card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily bay screen for one January on a five-by-five board"><figcaption>Daily bay / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily bay</div>
+    <h3>One fresh yard every day.</h3>
+    <p>Each calendar date picks its own grid and unique brace plan from a fixed seed, so every player receives the same bay on the same day. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling five-by-five, six-by-six and seven-by-seven tiers. There is no streak to lose and no timer to beat. The opening daily, 1 January 2027, is five by five with eleven clues, par 38 and budget 48; HINT at the opening reads ROW 1 COL 1: TAP TWICE FOR \. The closing daily, 1 January 2028, is seven by seven with seventeen clues, par 77 and budget 87.</p>
+    <ul><li><b>Press Notes:</b> eight original notes from the slipway press, each with a kicker, a title and a short essay. Restoring bays 1, 12, 26, 40, 54, 68, 80 and 90 files The Damp Draft, The Chalk Joint, The Sawpit Ledger, The Long Shave, The Spent Chalk, The Keel Line, The Edge of the Yard and Before Launch.</li><li><b>TRUE BRACE, STEADY BRACE or STRAINED BRACE:</b> a clean solve at par earns TRUE BRACE, within six extra taps earns STEADY BRACE, and anywhere inside the budget earns STRAINED BRACE. Exceeding the budget is SPLIT BRACE. Every bay can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Soft clicks, woodblock turns and low chimes are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily bay screen for one January on a five-by-five board"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long tide.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per bay</h3><p>Every campaign bay was grown from a planted diagonal brace plan, with mandatory numbered joints and optional zero-or-two knots chosen so that one brace plan survives. A completely independent exhaustive row-pattern solver then re-checked all 90 campaign bays and all 366 daily bays with a different algorithm, and every one had exactly one completion matching the stored solution.</p><small>All 90 campaign bays and 366 daily bays are verified unique by an independent solver.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every bay gives ten spare taps beyond par, so the budget is par plus ten. If the limit is reached, UNDO restores the last brace and refunds one tap, while RESTART returns the opening bay. HINT names one square and how many taps it needs, without placing a brace or charging a tap.</p><small>Unlimited undo, restart and hints. No bay is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 bays, 366 daily bays and eight Press Notes live on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All frames, bays, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The yard is quiet. Set the first brace.</h2><p>No real shipyard, timber yard or historical launch record appears in The Slant Yard. Just ninety fictional bays, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Slant Yard / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

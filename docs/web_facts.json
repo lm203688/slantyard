@@ -1,0 +1,680 @@
+{
+  "book": 16,
+  "campaign_count": 90,
+  "chapter_count": 6,
+  "chapters": [
+    {
+      "index": 0,
+      "title": "First Braces"
+    },
+    {
+      "index": 1,
+      "title": "The Sawpit"
+    },
+    {
+      "index": 2,
+      "title": "Cross Ties"
+    },
+    {
+      "index": 3,
+      "title": "The Long Shave"
+    },
+    {
+      "index": 4,
+      "title": "The Keel Line"
+    },
+    {
+      "index": 5,
+      "title": "Launch Tide"
+    }
+  ],
+  "daily20270101": {
+    "backslash_count": 13,
+    "brace_count": 25,
+    "budget": 48,
+    "clue_count": 11,
+    "clues": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        6,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        6,
+        5,
+        1
+      ]
+    ],
+    "date": "2027-01-01",
+    "hint_message": "ROW 1 COL 1: TAP TWICE FOR \\.",
+    "n": 5,
+    "name": "Daily Bay",
+    "par": 38,
+    "slash_count": 12
+  },
+  "daily20280101": {
+    "backslash_count": 28,
+    "brace_count": 49,
+    "budget": 87,
+    "clue_count": 17,
+    "clues": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        7,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        6,
+        3
+      ],
+      [
+        4,
+        5,
+        2
+      ],
+      [
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        6,
+        5,
+        1
+      ],
+      [
+        6,
+        6,
+        3
+      ],
+      [
+        6,
+        7,
+        1
+      ],
+      [
+        7,
+        2,
+        1
+      ],
+      [
+        7,
+        8,
+        1
+      ],
+      [
+        8,
+        4,
+        1
+      ],
+      [
+        8,
+        8,
+        0
+      ]
+    ],
+    "date": "2028-01-01",
+    "hint_message": "ROW 1 COL 1: TAP ONCE FOR /.",
+    "n": 7,
+    "name": "Daily Bay",
+    "par": 77,
+    "slash_count": 21
+  },
+  "daily_count": 366,
+  "daily_end": "2028-01-01",
+  "daily_start": "2027-01-01",
+  "form1": {
+    "backslash_count": 12,
+    "brace_count": 25,
+    "budget": 47,
+    "clue_count": 12,
+    "clues": [
+      [
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        6,
+        1,
+        1
+      ]
+    ],
+    "hint_message": "ROW 1 COL 1: TAP ONCE FOR /.",
+    "n": 5,
+    "name": "Bay 01",
+    "par": 37,
+    "slash_count": 13
+  },
+  "form16": {
+    "backslash_count": 15,
+    "brace_count": 36,
+    "budget": 61,
+    "clue_count": 17,
+    "clues": [
+      [
+        1,
+        6,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        7,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        4,
+        6,
+        2
+      ],
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        5,
+        3,
+        3
+      ],
+      [
+        5,
+        7,
+        1
+      ],
+      [
+        6,
+        3,
+        1
+      ],
+      [
+        6,
+        6,
+        3
+      ],
+      [
+        6,
+        7,
+        0
+      ],
+      [
+        7,
+        2,
+        1
+      ],
+      [
+        7,
+        7,
+        1
+      ]
+    ],
+    "hint_message": "ROW 1 COL 1: TAP ONCE FOR /.",
+    "n": 6,
+    "name": "Bay 16",
+    "par": 51,
+    "slash_count": 21
+  },
+  "form61": {
+    "backslash_count": 23,
+    "brace_count": 49,
+    "budget": 82,
+    "clue_count": 18,
+    "clues": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        8,
+        1
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        7,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        4
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        7,
+        2
+      ],
+      [
+        5,
+        8,
+        1
+      ],
+      [
+        6,
+        1,
+        2
+      ],
+      [
+        6,
+        2,
+        1
+      ],
+      [
+        6,
+        7,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        7,
+        8,
+        1
+      ],
+      [
+        8,
+        5,
+        1
+      ]
+    ],
+    "hint_message": "ROW 1 COL 1: TAP ONCE FOR /.",
+    "n": 7,
+    "name": "Bay 61",
+    "par": 72,
+    "slash_count": 26
+  },
+  "form8": {
+    "backslash_count": 12,
+    "brace_count": 25,
+    "budget": 47,
+    "clue_count": 11,
+    "clues": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        2,
+        6,
+        2
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        5,
+        2,
+        1
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        6,
+        6,
+        1
+      ]
+    ],
+    "hint_message": "ROW 1 COL 1: TAP TWICE FOR \\.",
+    "n": 5,
+    "name": "Bay 08",
+    "par": 37,
+    "slash_count": 13
+  },
+  "form90": {
+    "backslash_count": 24,
+    "brace_count": 49,
+    "budget": 83,
+    "clue_count": 14,
+    "clues": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        1,
+        8,
+        1
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        7,
+        3
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        3,
+        6,
+        1
+      ],
+      [
+        6,
+        4,
+        1
+      ],
+      [
+        6,
+        6,
+        3
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        7,
+        7,
+        1
+      ],
+      [
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        3,
+        1
+      ],
+      [
+        8,
+        5,
+        1
+      ]
+    ],
+    "hint_message": "ROW 1 COL 1: TAP ONCE FOR /.",
+    "n": 7,
+    "name": "Bay 90",
+    "par": 73,
+    "slash_count": 25
+  },
+  "note_count": 8,
+  "notes": [
+    {
+      "id": "n01",
+      "kicker": "FIRST BRACES / 01",
+      "title": "The Damp Draft",
+      "unlock_bay": 1
+    },
+    {
+      "id": "n02",
+      "kicker": "FIRST BRACES / 02",
+      "title": "The Chalk Joint",
+      "unlock_bay": 12
+    },
+    {
+      "id": "n03",
+      "kicker": "CROSS TIES / 03",
+      "title": "The Sawpit Ledger",
+      "unlock_bay": 26
+    },
+    {
+      "id": "n04",
+      "kicker": "CROSS TIES / 04",
+      "title": "The Long Shave",
+      "unlock_bay": 40
+    },
+    {
+      "id": "n05",
+      "kicker": "THE KEEL LINE / 05",
+      "title": "The Spent Chalk",
+      "unlock_bay": 54
+    },
+    {
+      "id": "n06",
+      "kicker": "THE KEEL LINE / 06",
+      "title": "The Keel Line",
+      "unlock_bay": 68
+    },
+    {
+      "id": "n07",
+      "kicker": "LAUNCH TIDE / 07",
+      "title": "The Edge of the Yard",
+      "unlock_bay": 80
+    },
+    {
+      "id": "n08",
+      "kicker": "LAUNCH TIDE / 08",
+      "title": "Before Launch",
+      "unlock_bay": 90
+    }
+  ],
+  "series": "Compile Errors: Volume II",
+  "title": "Compile Errors: The Slant Yard"
+}
